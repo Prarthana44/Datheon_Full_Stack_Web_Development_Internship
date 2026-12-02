@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NIVORA - Discover thoughtfully curated products.">
+    <title>NIVORA | Curated Living</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        A LITTLE SOMETHING EXTRA — FREE SHIPPING ON ORDERS ABOVE ₹2,000
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">NIVORA<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#collection">Collection</a>
+            <a href="#about">Our Story</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="searchToggle" class="search-icon" aria-label="Search">⌕</button>
+
+            <button id="openCart" class="bag-button">
+                BAG <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <span class="eyebrow">THE ART OF EVERYDAY LIVING</span>
+
+                <h1>
+                    Discover<br>
+                    your kind of<br>
+                    <span>extraordinary.</span>
+                </h1>
+
+                <p>
+                    A considered collection of things worth having.
+                    Explore timeless essentials and everyday favorites.
+                </p>
+
+                <a href="#collection" class="hero-button">
+                    EXPLORE COLLECTION <span>↗</span>
+                </a>
+
+                <div class="hero-note">
+                    <span>01 — CURATED WITH CARE</span>
+                    <span>02 — MADE FOR EVERYDAY</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200"
+                    alt="NIVORA lifestyle collection"
+                >
+
+                <div class="hero-caption">
+                    <span>THE NEW EDITION</span>
+                    <strong>Less, but better.</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Category Strip -->
+        <section class="category-strip">
+            <span>THOUGHTFULLY SELECTED</span>
+            <span>✳</span>
+            <span>TIMELESS FINDS</span>
+            <span>✳</span>
+            <span>EVERYDAY LUXURY</span>
+            <span>✳</span>
+        </section>
+
+        <!-- Collection -->
+        <section class="collection" id="collection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE NIVORA EDIT</span>
+                    <h2>Find your next favorite.</h2>
+                    <p>Good things, selected just for you.</p>
+                </div>
+
+                <span id="productTotal">Loading collection...</span>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search the collection..."
+                        aria-label="Search products"
+                    >
+                </div>
+
+                <div class="filter-buttons" id="categoryFilters">
+                    <button class="filter-btn active" data-category="all">ALL</button>
+                    <button class="filter-btn" data-category="electronics">TECH</button>
+                    <button class="filter-btn" data-category="jewelery">JEWELRY</button>
+                    <button class="filter-btn" data-category="men's clothing">MEN</button>
+                    <button class="filter-btn" data-category="women's clothing">WOMEN</button>
+                </div>
+
+                <select id="sortSelect" aria-label="Sort products">
+                    <option value="default">FEATURED</option>
+                    <option value="low">PRICE: LOW TO HIGH</option>
+                    <option value="high">PRICE: HIGH TO LOW</option>
+                    <option value="rating">TOP RATED</option>
+                </select>
+
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <div class="loading">Preparing your collection...</div>
+            </div>
+
+        </section>
+
+        <!-- Brand Story -->
+        <section class="brand-story" id="about">
+            <div class="story-image">
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900"
+                    alt="Curated lifestyle collection"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="story-content">
+                <span class="eyebrow">A NOTE FROM NIVORA</span>
+
+                <h2>
+                    Beautiful things.<br>
+                    Better experiences.
+                </h2>
+
+                <p>
+                    We believe shopping should feel effortless.
+                    NIVORA brings together a thoughtful selection
+                    of products that make everyday living a little
+                    more special.
+                </p>
+
+                <a href="#collection">DISCOVER THE COLLECTION ↗</a>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits">
+            <div>
+                <span>01</span>
+                <h3>Thoughtful Selection</h3>
+                <p>Everyday products worth discovering.</p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Simple Experience</h3>
+                <p>Easy browsing and effortless shopping.</p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Made for You</h3>
+                <p>A collection for every kind of lifestyle.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Cart Background -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Shopping Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+
+        <div class="cart-header">
+            <div>
+                <span class="eyebrow">YOUR SELECTION</span>
+                <h2>Shopping Bag <span id="drawerCount">(0)</span></h2>
+            </div>
+
+            <button class="close-btn" id="closeCart" aria-label="Close cart">×</button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer">
+
+            <p class="shipping-message" id="shippingMessage">
+                Your shopping bag is waiting.
+            </p>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (5%)</span>
+                <strong id="tax">₹0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+                <strong id="shipping">₹0.00</strong>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <strong id="total">₹0.00</strong>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn" disabled>
+                CONTINUE TO CHECKOUT →
+            </button>
+
+            <p class="secure-note">A simple and secure shopping experience.</p>
+
+        </div>
+
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+
+        <div class="checkout-modal">
+
+            <button class="close-btn modal-close" id="closeModal">×</button>
+
+            <div id="checkoutContent">
+
+                <span class="eyebrow">THE FINAL STEP</span>
+                <h2>Complete your order.</h2>
+                <p>Enter your details to confirm your demo order.</p>
+
+                <form id="checkoutForm">
+
+                    <label for="customerName">FULL NAME</label>
+                    <input type="text" id="customerName" required placeholder="Your full name">
+
+                    <label for="customerEmail">EMAIL ADDRESS</label>
+                    <input type="email" id="customerEmail" required placeholder="you@example.com">
+
+                    <label for="customerAddress">DELIVERY ADDRESS</label>
+                    <textarea id="customerAddress" required placeholder="Your delivery address"></textarea>
+
+                    <div class="checkout-total">
+                        <span>ORDER TOTAL</span>
+                        <strong id="checkoutTotal">₹0.00</strong>
+                    </div>
+
+                    <button type="submit" class="checkout-btn">
+                        PLACE DEMO ORDER →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Notification -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#" class="logo">NIVORA<span>.</span></a>
+        <p>Curated Living. Elevated Shopping.</p>
+        <div class="footer-line"></div>
+        <small>© 2026 NIVORA. Internship Project.</small>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
