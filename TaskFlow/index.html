@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow is a personal productivity dashboard for managing tasks, deadlines and progress.">
+  <title>TaskFlow | Productivity Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="TaskFlow home"><span class="brand-icon">T</span><span>TaskFlow</span></a>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav class="navigation" aria-label="Main navigation">
+      <button class="nav-link active" data-view="dashboard"><span>◫</span>Dashboard</button>
+      <button class="nav-link" data-view="tasks"><span>☷</span>My Tasks</button>
+      <button class="nav-link" data-view="board"><span>▤</span>Kanban Board</button>
+      <button class="nav-link" data-view="calendar"><span>▦</span>Calendar</button>
+      <button class="nav-link" data-view="analytics"><span>▥</span>Analytics</button>
+    </nav>
+    <p class="sidebar-label category-label">CATEGORIES</p>
+    <div class="category-list"><span><i class="category-dot work"></i>Work</span><span><i class="category-dot personal"></i>Personal</span><span><i class="category-dot study"></i>Study</span></div>
+    <div class="sidebar-bottom"><div class="upgrade-card"><div class="upgrade-icon">✦</div><h4>Stay productive!</h4><p>Small steps lead to big achievements.</p></div><p class="sidebar-footer">TASKFLOW © 2026</p></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="breadcrumb">Workspace / <span id="breadcrumbCurrent">Dashboard</span></p><h2 id="pageTitle">Dashboard</h2></div>
+      <div class="topbar-right"><span class="date-display" id="todayDate"></span><button class="theme-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">☾</button><div class="profile"><div class="profile-avatar">P</div><div><strong>My Workspace</strong><small>Personal account</small></div></div></div>
+    </header>
+
+    <section id="dashboardView" class="page-view">
+      <section class="welcome-section"><div><p class="welcome-tag">YOUR PRODUCTIVITY SPACE</p><h1>Good day! <span>✦</span></h1><p>Plan your day, focus on your goals and get things done.</p></div><div class="welcome-decoration"><div class="decoration-circle">✦</div></div></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total Tasks</span><span class="stat-icon purple">☷</span></div><h2 id="totalTasks">0</h2><p>All your tasks</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><h2 id="completedTasks">0</h2><p>Tasks finished</p></article>
+        <article class="stat-card"><div class="stat-top"><span>In Progress</span><span class="stat-icon orange">◷</span></div><h2 id="activeTasks">0</h2><p>Tasks remaining</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon red">!</span></div><h2 id="overdueTasks">0</h2><p>Past due date</p></article>
+      </section>
+      <section class="progress-section"><div class="section-heading"><div><h3>Productivity Overview</h3><p>Your overall task completion</p></div><strong id="progressPercentage">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div><p class="progress-caption" id="progressText">Start completing tasks to track your progress.</p></section>
+      <div class="dashboard-columns">
+        <section class="panel"><div class="section-heading"><div><h3>Today's Tasks</h3><p>Tasks due today</p></div><button class="text-button" data-go="tasks">View all</button></div><div id="todayTasksList" class="compact-task-list"></div></section>
+        <section class="panel"><div class="section-heading"><div><h3>Upcoming Deadlines</h3><p>Next 7 days</p></div><button class="text-button" data-go="calendar">Calendar</button></div><div id="upcomingTasksList" class="compact-task-list"></div></section>
+      </div>
+      <section class="task-workspace" id="dashboardTaskWorkspace">
+        <div class="section-heading task-heading"><div><h3>My Tasks</h3><p>Manage your daily activities</p></div><button class="primary-button" id="showTaskForm" type="button">+ Add New Task</button></div>
+        <div class="task-form-card" id="taskFormCard"><h3 id="formHeading">Create New Task</h3><form id="taskForm">
+          <div class="form-group full-width"><label for="taskInput">Task Title</label><input type="text" id="taskInput" placeholder="What do you need to accomplish?" maxlength="100" required></div>
+          <div class="form-row"><div class="form-group"><label for="categoryInput">Category</label><select id="categoryInput"><option>Work</option><option>Personal</option><option>Study</option></select></div><div class="form-group"><label for="priorityInput">Priority</label><select id="priorityInput"><option>Low</option><option selected>Medium</option><option>High</option></select></div><div class="form-group"><label for="dueDateInput">Due Date</label><input type="date" id="dueDateInput" required></div></div>
+          <div class="form-row"><div class="form-group"><label for="statusInput">Status</label><select id="statusInput"><option value="todo">To Do</option><option value="inprogress">In Progress</option><option value="completed">Completed</option></select></div></div>
+          <div class="form-actions"><button type="button" class="secondary-button" id="cancelTask">Cancel</button><button type="submit" class="primary-button" id="saveTask">Create Task</button></div>
+        </form></div>
+        <div class="task-toolbar"><input type="search" id="searchInput" placeholder="Search tasks by title..."><select id="sortInput" aria-label="Sort tasks"><option value="newest">Recently added</option><option value="dueDate">Due date</option><option value="priority">Priority: high to low</option><option value="alphabetical">A to Z</option></select><div class="filter-buttons"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="active">Active</button><button class="filter-btn" data-filter="completed">Completed</button></div></div>
+        <div id="taskContainer" class="task-container"></div>
+      </section>
+    </section>
+
+    <section id="tasksView" class="page-view hidden"><section class="task-workspace standalone-workspace"><div class="section-heading task-heading"><div><h3>All Tasks</h3><p>Search, sort and manage your tasks</p></div><button class="primary-button" data-add-task>+ Add New Task</button></div><div class="task-toolbar"><input type="search" id="tasksSearchInput" placeholder="Search tasks..."><select id="tasksSortInput" aria-label="Sort tasks"><option value="newest">Recently added</option><option value="dueDate">Due date</option><option value="priority">Priority: high to low</option><option value="alphabetical">A to Z</option></select><div class="filter-buttons"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="active">Active</button><button class="filter-btn" data-filter="completed">Completed</button></div></div><div id="allTaskContainer" class="task-container"></div></section></section>
+
+    <section id="boardView" class="page-view hidden"><div class="view-intro"><div><h3>Kanban Board</h3><p>Move tasks between columns as your work progresses.</p></div><button class="primary-button" data-add-task>+ Add New Task</button></div><div class="kanban-board"><section class="kanban-column" data-status="todo"><div class="kanban-heading"><h3>To Do</h3><span id="todoCount">0</span></div><div class="kanban-cards" id="todoColumn"></div></section><section class="kanban-column" data-status="inprogress"><div class="kanban-heading"><h3>In Progress</h3><span id="inprogressCount">0</span></div><div class="kanban-cards" id="inprogressColumn"></div></section><section class="kanban-column" data-status="completed"><div class="kanban-heading"><h3>Completed</h3><span id="boardCompletedCount">0</span></div><div class="kanban-cards" id="completedColumn"></div></section></div></section>
+
+    <section id="calendarView" class="page-view hidden"><section class="panel calendar-panel"><div class="calendar-toolbar"><div><h3 id="calendarMonthLabel">Month Year</h3><p>Tasks organized by their due dates</p></div><div class="calendar-controls"><button class="secondary-button" id="todayCalendar">Today</button><button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button><button class="icon-button" id="nextMonth" aria-label="Next month">›</button></div></div><div class="calendar-grid" id="calendarGrid"></div><div class="selected-date-panel"><h3 id="selectedDateLabel">Select a date</h3><div id="selectedDateTasks" class="compact-task-list"></div></div></section></section>
+
+    <section id="analyticsView" class="page-view hidden"><div class="view-intro"><div><h3>Productivity Analytics</h3><p>Understand your task progress and workload.</p></div></div><section class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>Completion rate</span><span class="stat-icon purple">%</span></div><h2 id="analyticsRate">0%</h2><p>Completed out of all tasks</p></article><article class="stat-card"><div class="stat-top"><span>High priority</span><span class="stat-icon red">!</span></div><h2 id="highPriorityCount">0</h2><p>Open high-priority tasks</p></article><article class="stat-card"><div class="stat-top"><span>Due this week</span><span class="stat-icon orange">◷</span></div><h2 id="dueWeekCount">0</h2><p>Upcoming tasks</p></article><article class="stat-card"><div class="stat-top"><span>Categories</span><span class="stat-icon green">▦</span></div><h2 id="categoryCount">0</h2><p>Categories in use</p></article></section><section class="panel analytics-panel"><div class="section-heading"><div><h3>Tasks by category</h3><p>Distribution of your current workload</p></div></div><div id="categoryChart" class="category-chart"></div></section><section class="panel analytics-panel"><div class="section-heading"><div><h3>Weekly completion</h3><p>Tasks completed in the last seven days</p></div></div><div id="weeklyChart" class="weekly-chart"></div></section></section>
+  </main>
+</div>
+<div id="toastRegion" class="toast-region" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
